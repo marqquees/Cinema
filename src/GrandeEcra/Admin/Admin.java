@@ -31,6 +31,7 @@ public class Admin {
                             LibraryAdmin.consultFile();
                             break;
                         case 2:
+                            LibraryAdmin.generalSaleStatistic("ficheiros/csv/GrandeEcra_Bilhetes.csv");
                             break;
                         default:
                             System.out.println("Opção inválida! Digite novamente.");

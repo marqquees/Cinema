@@ -107,4 +107,40 @@ public class LibraryAdmin {
             System.out.println("O tipo de dados inserido é inválido! Digite um número inteiro.");
         }
     }
+
+    /**
+     * Esta função calcula e imprime a partir do histórico de bilhetes, o número total de bilhetes vendidos,
+     * a receita total e o valor médio por bilhete.
+     * Se não existirem bilhetes, apresentar zero nos três indicadores.
+     *
+     * @param pathFile caminho para o ficheiro.
+     */
+    public static void generalSaleStatistic(String pathFile) {
+        try {
+            File file = new File(pathFile);
+            Scanner scanner = new Scanner(file);
+            float totalTicketRevenue = 0, averageTicketPrice;
+            int totalTicketsSold = 0;
+
+            // Avança uma linha para ignorar o cabeçalho.
+            scanner.nextLine();
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] itemsLine = line.split(";");
+
+                totalTicketsSold++;
+                totalTicketRevenue += Float.parseFloat(itemsLine[10]);
+            }
+
+            System.out.println("\nESTATÍSTICAS GERAIS DE VENDAS");
+            System.out.println("\nTotal de Bilhetes Vendidos: " + totalTicketsSold);
+            System.out.printf("Receita total: %.2f EUR%n", totalTicketRevenue);
+            averageTicketPrice = totalTicketRevenue / totalTicketsSold;
+            System.out.printf("Valor médio por Bilhete: %.2f EUR%n", averageTicketPrice);
+
+            scanner.close();
+        } catch (FileNotFoundException ex) {
+            System.out.println("Ficheiro não encontrado.");
+        }
+    }
 }
