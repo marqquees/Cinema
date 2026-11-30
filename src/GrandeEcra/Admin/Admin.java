@@ -33,6 +33,9 @@ public class Admin {
                         case 2:
                             LibraryAdmin.generalSaleStatistic("ficheiros/csv/GrandeEcra_Bilhetes.csv");
                             break;
+                        case 3:
+                            LibraryAdmin.recipePerRoom();
+                            break;
                         default:
                             System.out.println("Opção inválida! Digite novamente.");
                             break;
