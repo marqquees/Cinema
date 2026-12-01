@@ -11,7 +11,7 @@ public class Admin {
             Scanner input = new Scanner(System.in);
             int option;
 
-            if (LibraryAdmin.isAdministrator()) {
+            if (Administrator.isAdministrator()) {
                 do {
                     System.out.println("\nMENU DO ADMINISTRADOR");
                     System.out.println("\n1. Consultar ficheiros.");
@@ -27,7 +27,7 @@ public class Admin {
 
                     switch (option) {
                         case 1:
-                            LibraryAdmin.consultFile();
+                            ConsultFile.consultFile();
                             break;
                         case 2:
                             LibraryAdmin.generalSaleStatistic();
@@ -44,7 +44,7 @@ public class Admin {
                     }
                 } while (option != 0);
             } else {
-                System.out.println("Senha inválida!");
+                System.out.println("\nSenha inválida!");
                 Main.MainMenu();
             }
         } catch (InputMismatchException ex) {
