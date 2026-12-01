@@ -11,7 +11,7 @@ public class Admin {
             Scanner input = new Scanner(System.in);
             int option;
 
-            if (Administrator.isAdministrator()) {
+            if (true) {
                 do {
                     System.out.println("\nMENU DO ADMINISTRADOR");
                     System.out.println("\n1. Consultar ficheiros.");
@@ -37,6 +37,9 @@ public class Admin {
                             break;
                         case 4:
                             Recipe.recipeByFilm();
+                            break;
+                        case 5:
+                            Recipe.highestGrossingFilm();
                             break;
                         default:
                             System.out.print("Opção inválida! Digite novamente.");

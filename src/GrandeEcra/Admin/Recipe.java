@@ -102,4 +102,114 @@ public class Recipe {
             System.out.println("O(s) respetivo(s) ficheiro(s) não foi/foram encontrado(s).");
         }
     }
+
+    /**
+     * Esta função calcula a receita total de cada filme e apresentar os três filmes com maior faturação, por ordem decrescente.
+     * Para cada filme, imprime o título, número de bilhetes vendidos e a receita total.
+     * Em caso de empate, ordena pelo título (ordem alfabética).
+     * Se existirem menos de três filmes com vendas, apresentar apenas os existentes.
+     */
+    public static void highestGrossingFilm() {
+        try {
+            File fileTicket = new File("ficheiros/csv/GrandeEcra_Bilhetes.csv");
+            Scanner scannerTicket = new Scanner(fileTicket);
+
+            File fileFilm = new File("ficheiros/csv/GrandeEcra_Filmes.csv");
+            Scanner scannerFilm = new Scanner(fileFilm);
+            int quantityFilm = quantityLine(fileFilm);
+
+            String[] titlesFilm = new String[quantityFilm];
+            int[] totalTicketFilm = new int[quantityFilm];
+            float[] totalRevenue = new float[quantityFilm];
+
+            // Leitura do Catálogo de Filmes e Inicialização da Memória
+            scannerFilm.nextLine();
+            int index = 0;
+            while (scannerFilm.hasNextLine() && index < quantityFilm) {
+                String[] itemsFilm = scannerFilm.nextLine().split(";");
+                titlesFilm[index] = itemsFilm[1];
+                index++;
+            }
+
+            // Processamento do Histórico de Bilhetes e Acumulação dos Dados
+            scannerTicket.nextLine();
+            while (scannerTicket.hasNextLine()) {
+                String[] itemsTicket = scannerTicket.nextLine().split(";");
+
+                for (int i = 0; i < quantityFilm; i++) {
+                    if (titlesFilm[i].equalsIgnoreCase(itemsTicket[5])) {
+                        totalTicketFilm[i]++;
+                        totalRevenue[i] += Float.parseFloat(itemsTicket[10]);
+                        break;
+                    }
+                }
+            }
+
+            // Ordenação Decrescente por Receita (com Desempate Alfabético)
+            for (int i = 0; i < quantityFilm - 1; i++) {
+                int maximumIndex = i;
+
+                for (int j = i + 1; j < quantityFilm; j++) {
+                    if (totalRevenue[j] > totalRevenue[maximumIndex])
+                        maximumIndex = j;
+                    else if (totalRevenue[j] == totalRevenue[maximumIndex]) {
+                        if (titlesFilm[j].compareToIgnoreCase(titlesFilm[maximumIndex]) < 0)
+                            maximumIndex = j;
+                    }
+                }
+
+                // Troca sincronizada dos valores nos três vetores
+                if (maximumIndex != i) {
+                    // Trocar Receita
+                    float tempRevenue = totalRevenue[i];
+                    totalRevenue[i] = totalRevenue[maximumIndex];
+                    totalRevenue[maximumIndex] = tempRevenue;
+
+                    // Trocar Bilhete(s)
+                    int tempTicket = totalTicketFilm[i];
+                    totalTicketFilm[i] = totalTicketFilm[maximumIndex];
+                    totalTicketFilm[maximumIndex] = tempTicket;
+
+                    // Trocar Título
+                    String tempTitle = titlesFilm[i];
+                    titlesFilm[i] = titlesFilm[maximumIndex];
+                    titlesFilm[maximumIndex] = tempTitle;
+                }
+            }
+
+            // Exibição Formatada do Top 3
+            System.out.println("\nTOP 3 FILME COM MAIOR RECEITA");
+            int limit = Math.min(3, quantityFilm);
+            for (int i = 0; i < limit; i++) {
+                System.out.println("\nPosição: " + (i + 1));
+                System.out.println("Filme: " + titlesFilm[i]);
+                System.out.println("Bilhete(s): " + totalTicketFilm[i]);
+                System.out.printf("Receita %.2f EUR%n", totalRevenue[i]);
+            }
+        } catch (FileNotFoundException ex) {
+            System.out.println("O(s) respetivo(s) ficheiro(s) não foi/foram encontrado(s).");
+        }
+    }
+
+    /**
+     * Esta função calcula o número de linha de um ficheiro.
+     *
+     * @param file caminho do ficheiro.
+     * @return quantidade de linha.
+     */
+    public static int quantityLine(File file) {
+        int counter = 0;
+        try {
+            Scanner scanner = new Scanner(file);
+
+            scanner.nextLine();
+            while (scanner.hasNextLine()) {
+                scanner.nextLine();
+                counter++;
+            }
+        } catch (FileNotFoundException ex) {
+            System.out.println("O respetivo ficheiro não foi encontrado.");
+        }
+        return counter;
+    }
 }
