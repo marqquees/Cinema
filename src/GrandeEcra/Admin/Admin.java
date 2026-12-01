@@ -30,7 +30,7 @@ public class Admin {
                             Consult.consultFile();
                             break;
                         case 2:
-                            LibraryAdmin.generalSaleStatistic();
+                            Statistic.generalSaleStatistic();
                             break;
                         case 3:
                             LibraryAdmin.recipePerRoom();
