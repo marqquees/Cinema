@@ -192,7 +192,7 @@ public class Recipe {
     }
 
     /**
-     * Esta função calcula o número de linha de um ficheiro.
+     * Esta função calcula o número de linha de um ficheiro considerando o cabeçalho.
      *
      * @param file caminho do ficheiro.
      * @return quantidade de linha.
