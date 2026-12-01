@@ -36,7 +36,7 @@ public class Admin {
                             Recipe.recipeByRoom();
                             break;
                         case 4:
-                            LibraryAdmin.recipeByFilm();
+                            Recipe.recipeByFilm();
                             break;
                         default:
                             System.out.print("Opção inválida! Digite novamente.");
