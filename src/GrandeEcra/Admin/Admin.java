@@ -7,7 +7,6 @@ import java.util.Scanner;
 
 public class Admin {
     public static void menuAdmin() {
-
         try {
             Scanner input = new Scanner(System.in);
             int option;
@@ -35,6 +34,9 @@ public class Admin {
                             break;
                         case 3:
                             LibraryAdmin.recipePerRoom();
+                            break;
+                        case 4:
+                            LibraryAdmin.recipeByFilm();
                             break;
                         default:
                             System.out.println("Opção inválida! Digite novamente.");
