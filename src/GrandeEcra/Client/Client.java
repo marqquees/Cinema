@@ -38,7 +38,7 @@ public class Client {
                         Search.searchMovie();
                         break;
                     case 4:
-                        viewRoomMap();
+                        View.viewRoomMap();
                         break;
                     default:
                         break;
@@ -49,41 +49,5 @@ public class Client {
         }
     }
 
-    /**
-     * Permitir selecionar uma das três salas. Lê o respetivo CSV e apresentar o mapa.
-     */
-    public static void viewRoomMap() {
-        Scanner input = new Scanner(System.in);
-        int option;
 
-        try {
-            do {
-                System.out.println("\nVISUALIZAR O MAPA DE UMA SALA");
-
-                System.out.println("\n1. Sala Mar");
-                System.out.println("2. Sala Terra");
-                System.out.println("3. Sala Sol");
-
-                System.out.print("\nSelecione uma sala: ");
-                option = input.nextInt();
-
-                switch (option) {
-                    case 1:
-                        LibraryClient.room("ficheiros/csv/Sala_Mar.csv", "MAR");
-                        break;
-                    case 2:
-                        LibraryClient.room("ficheiros/csv/Sala_Terra.csv", "TERRA");
-                        break;
-                    case 3:
-                        LibraryClient.room("ficheiros/csv/Sala_Sol.csv", "SOL");
-                        break;
-                    default:
-                        System.out.println("Opção inválida. Digite um número inteiro entre 1 e 3.");
-                        break;
-                }
-            } while (option != 1 && option != 2 && option != 3);
-        } catch (InputMismatchException ex) {
-            System.out.println("O tipo de dados inserido é inválido! Digite um número inteiro.");
-        }
-    }
 }
