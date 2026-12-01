@@ -2,10 +2,15 @@ package GrandeEcra;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.text.DecimalFormat;
 import java.util.Scanner;
 
 public class GeneralLibrary {
+
+    /**
+     * Esta função imprime os dados de um ficheiro.
+     *
+     * @param pathFile caminho dpo ficheiro.
+     */
     public static void printFile(String pathFile) {
         try {
             File file = new File(pathFile);
@@ -21,6 +26,9 @@ public class GeneralLibrary {
         }
     }
 
+    /**
+     * Esta função imprime os dados do ficheiro de autoria (Copyright) do sistema.
+     */
     public static void exit() {
         String pathFile = "ficheiros/txt/GrandeEcra_Copyright.txt";
         printFile(pathFile);
