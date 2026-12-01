@@ -32,7 +32,7 @@ public class Client {
                         New.newCustomer();
                         break;
                     case 2:
-                        viewMoviePosters();
+                        View.viewMoviePosters();
                         break;
                     case 3:
                         searchMovie();
@@ -47,15 +47,6 @@ public class Client {
         } catch (InputMismatchException ex) {
             System.out.println("O tipo de dados inserido é inválido! Digite um número inteiro.");
         }
-    }
-
-
-
-    /**
-     * A função imprime integralmente o conteúdo do Cartaz.
-     */
-    public static void viewMoviePosters() {
-        GeneralLibrary.printFile("ficheiros/txt/GrandeEcra_Cartaz.txt");
     }
 
     /**
