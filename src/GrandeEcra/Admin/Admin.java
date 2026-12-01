@@ -33,7 +33,7 @@ public class Admin {
                             Statistic.generalSaleStatistic();
                             break;
                         case 3:
-                            LibraryAdmin.recipePerRoom();
+                            Recipe.recipeByRoom();
                             break;
                         case 4:
                             LibraryAdmin.recipeByFilm();
