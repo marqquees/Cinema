@@ -27,7 +27,7 @@ public class Admin {
 
                     switch (option) {
                         case 1:
-                            ConsultFile.consultFile();
+                            Consult.consultFile();
                             break;
                         case 2:
                             LibraryAdmin.generalSaleStatistic();
