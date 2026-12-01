@@ -30,7 +30,7 @@ public class Admin {
                             LibraryAdmin.consultFile();
                             break;
                         case 2:
-                            LibraryAdmin.generalSaleStatistic("ficheiros/csv/GrandeEcra_Bilhetes.csv");
+                            LibraryAdmin.generalSaleStatistic();
                             break;
                         case 3:
                             LibraryAdmin.recipePerRoom();
@@ -39,7 +39,7 @@ public class Admin {
                             LibraryAdmin.recipeByFilm();
                             break;
                         default:
-                            System.out.println("Opção inválida! Digite novamente.");
+                            System.out.print("Opção inválida! Digite novamente.");
                             break;
                     }
                 } while (option != 0);
