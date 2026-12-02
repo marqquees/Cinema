@@ -1,9 +1,5 @@
 package GrandeEcra.Client;
 
-import GrandeEcra.GeneralLibrary;
-
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -39,6 +35,9 @@ public class Client {
                         break;
                     case 4:
                         View.viewRoomMap();
+                        break;
+                    case 6:
+                        Recommend.recommendFilm();
                         break;
                     default:
                         break;
