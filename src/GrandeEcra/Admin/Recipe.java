@@ -106,7 +106,8 @@ public class Recipe {
     }
 
     /**
-     * Esta função calcula a receita total de cada filme e apresentar os três filmes com maior faturação, por ordem decrescente.
+     * Esta função calcula a receita total de cada filme e apresentar os três filmes com maior faturação,
+     * por ordem decrescente.
      * Para cada filme, imprime o título, número de bilhetes vendidos e a receita total.
      * Em caso de empate, ordena pelo título (ordem alfabética).
      * Se existirem menos de três filmes com vendas, apresentar apenas os existentes.
@@ -124,7 +125,7 @@ public class Recipe {
             int[] totalTicketFilm = new int[quantityFilm];
             float[] totalRevenue = new float[quantityFilm];
 
-            // Leitura do Catálogo de Filmes e Inicialização da Memória
+            // Leitura do Catálogo de Filmes.
             scannerFilm.nextLine();
             int index = 0;
             while (scannerFilm.hasNextLine() && index < quantityFilm) {
@@ -133,11 +134,10 @@ public class Recipe {
                 index++;
             }
 
-            // Processamento do Histórico de Bilhetes e Acumulação dos Dados
+            // Processamento do Histórico de Bilhetes e Acumulação dos Dados.
             scannerTicket.nextLine();
             while (scannerTicket.hasNextLine()) {
                 String[] itemsTicket = scannerTicket.nextLine().split(";");
-
                 for (int i = 0; i < quantityFilm; i++) {
                     if (titlesFilm[i].equalsIgnoreCase(itemsTicket[5])) {
                         totalTicketFilm[i]++;
@@ -147,43 +147,42 @@ public class Recipe {
                 }
             }
 
-            // Ordenação Decrescente por Receita (com Desempate Alfabético)
+            // Ordenação Decrescente por Receita (com Desempate Alfabético).
             for (int i = 0; i < quantityFilm - 1; i++) {
-                int maximumIndex = i;
-
+                int maxIndex = i;
                 for (int j = i + 1; j < quantityFilm; j++) {
-                    if (totalRevenue[j] > totalRevenue[maximumIndex])
-                        maximumIndex = j;
-                    else if (totalRevenue[j] == totalRevenue[maximumIndex]) {
-                        if (titlesFilm[j].compareToIgnoreCase(titlesFilm[maximumIndex]) < 0)
-                            maximumIndex = j;
+                    if (totalRevenue[j] > totalRevenue[maxIndex])
+                        maxIndex = j;
+                    else if (totalRevenue[j] == totalRevenue[maxIndex]) {
+                        if (titlesFilm[j].compareToIgnoreCase(titlesFilm[maxIndex]) < 0)
+                            maxIndex = j;
                     }
                 }
 
-                // Troca sincronizada dos valores nos três vetores
-                if (maximumIndex != i) {
-                    // Trocar Receita
+                // Troca sincronizada dos valores.
+                if (maxIndex != i) {
+                    // Trocar Receita.
                     float tempRevenue = totalRevenue[i];
-                    totalRevenue[i] = totalRevenue[maximumIndex];
-                    totalRevenue[maximumIndex] = tempRevenue;
+                    totalRevenue[i] = totalRevenue[maxIndex];
+                    totalRevenue[maxIndex] = tempRevenue;
 
-                    // Trocar Bilhete(s)
+                    // Trocar Bilhete(s).
                     int tempTicket = totalTicketFilm[i];
-                    totalTicketFilm[i] = totalTicketFilm[maximumIndex];
-                    totalTicketFilm[maximumIndex] = tempTicket;
+                    totalTicketFilm[i] = totalTicketFilm[maxIndex];
+                    totalTicketFilm[maxIndex] = tempTicket;
 
-                    // Trocar Título
+                    // Trocar Título.
                     String tempTitle = titlesFilm[i];
-                    titlesFilm[i] = titlesFilm[maximumIndex];
-                    titlesFilm[maximumIndex] = tempTitle;
+                    titlesFilm[i] = titlesFilm[maxIndex];
+                    titlesFilm[maxIndex] = tempTitle;
                 }
             }
 
-            // Exibição Formatada do Top 3
+            // Exibição Formatada do Top 3.
             System.out.println("\nTOP 3 FILME COM MAIOR RECEITA");
             int limit = Math.min(3, quantityFilm);
             for (int i = 0; i < limit; i++) {
-                System.out.println("\nPosição: " + (i + 1));
+                System.out.println("\nPosição " + (i + 1));
                 System.out.println("Filme: " + titlesFilm[i]);
                 System.out.println("Bilhete(s): " + totalTicketFilm[i]);
                 System.out.printf("Receita %.2f EUR%n", totalRevenue[i]);
@@ -192,6 +191,4 @@ public class Recipe {
             System.out.println("O(s) respetivo(s) ficheiro(s) não foi/foram encontrado(s).");
         }
     }
-
-
 }
