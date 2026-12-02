@@ -1,5 +1,7 @@
 package GrandeEcra.Admin;
 
+import GrandeEcra.GeneralLibrary;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -116,7 +118,7 @@ public class Recipe {
 
             File fileFilm = new File("ficheiros/csv/GrandeEcra_Filmes.csv");
             Scanner scannerFilm = new Scanner(fileFilm);
-            int quantityFilm = quantityLine(fileFilm);
+            int quantityFilm = GeneralLibrary.quantityLine(fileFilm);
 
             String[] titlesFilm = new String[quantityFilm];
             int[] totalTicketFilm = new int[quantityFilm];
@@ -191,25 +193,5 @@ public class Recipe {
         }
     }
 
-    /**
-     * Esta função calcula o número de linha de um ficheiro considerando o cabeçalho.
-     *
-     * @param file caminho do ficheiro.
-     * @return quantidade de linha.
-     */
-    public static int quantityLine(File file) {
-        int counter = 0;
-        try {
-            Scanner scanner = new Scanner(file);
 
-            scanner.nextLine();
-            while (scanner.hasNextLine()) {
-                scanner.nextLine();
-                counter++;
-            }
-        } catch (FileNotFoundException ex) {
-            System.out.println("O respetivo ficheiro não foi encontrado.");
-        }
-        return counter;
-    }
 }

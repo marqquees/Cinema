@@ -27,6 +27,29 @@ public class GeneralLibrary {
     }
 
     /**
+     * Esta função calcula o número de linha de um ficheiro com cabeçalho,
+     * desconsiderando o mesmo (cabeçalho).
+     *
+     * @param file caminho do ficheiro.
+     * @return quantidade de linha.
+     */
+    public static int quantityLine(File file) {
+        int counter = 0;
+        try {
+            Scanner scanner = new Scanner(file);
+
+            scanner.nextLine();
+            while (scanner.hasNextLine()) {
+                scanner.nextLine();
+                counter++;
+            }
+        } catch (FileNotFoundException ex) {
+            System.out.println("O respetivo ficheiro não foi encontrado.");
+        }
+        return counter;
+    }
+
+    /**
      * Esta função imprime os dados do ficheiro de autoria (Copyright) do sistema.
      */
     public static void exit() {
