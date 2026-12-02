@@ -1,7 +1,7 @@
 package GrandeEcra;
 
-import GrandeEcra.Admin.Admin;
-import GrandeEcra.Client.Client;
+import GrandeEcra.Admin.MenuAdmin;
+import GrandeEcra.Client.MenuClient;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -28,22 +28,22 @@ public class Main {
 
                 switch (option) {
                     case 1:
-                        Admin.menuAdmin();
+                        MenuAdmin.menuAdmin();
                         break;
                     case 2:
-                        Client.menuCustomer();
+                        MenuClient.menuCustomer();
                         break;
                     case 0:
                         GeneralLibrary.exit();
-                        break;
+                        System.exit(0);
                     default:
-                        System.out.print("Opção inválida! Tente novamente.");
+                        System.out.println("\nOpção inválida! Tente novamente.");
                         break;
                 }
-            } while (option != 0);
+            } while (option != 1 && option != 2);
 
         } catch (InputMismatchException ex) {
-            System.out.println("O tipo de dados inserido é inválido! Digite um número inteiro.");
+            System.out.println("\nO tipo de dados inserido é inválido! Digite um número inteiro.");
         }
     }
 }

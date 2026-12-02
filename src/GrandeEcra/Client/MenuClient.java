@@ -5,7 +5,7 @@ import GrandeEcra.Main;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class Client {
+public class MenuClient {
     public static void menuCustomer() {
         try {
             Scanner input = new Scanner(System.in);

@@ -53,6 +53,7 @@ public class GeneralLibrary {
      * Esta função imprime os dados do ficheiro de autoria (Copyright) do sistema.
      */
     public static void exit() {
+        System.out.println();
         String pathFile = "ficheiros/txt/GrandeEcra_Copyright.txt";
         printFile(pathFile);
     }
