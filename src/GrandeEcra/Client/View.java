@@ -79,7 +79,7 @@ public class View {
             // Imprime os números das colunas.
             System.out.print("  ");
             for (int column = 1; column <= columnTotal; column++)
-                System.out.print(column + " ");
+                System.out.printf("%3d", column);
             System.out.println();
 
             while (scanner.hasNextLine()) {
@@ -93,14 +93,14 @@ public class View {
             for (int row = 0; row < rowTotal; row++) {
                 // Imprime as letras das filas.
                 char letterRow = (char) ('A' + row);
-                System.out.print(letterRow + " ");
+                System.out.printf("%-2c", letterRow);
 
                 for (int column = 0; column < columnTotal; column++) {
                     if (matrixRoom[row][column] == 0) {
-                        System.out.print("0 ");
+                        System.out.printf("%3s", "O");
                         availableSeats++;
                     } else {
-                        System.out.print("X ");
+                        System.out.printf("%3s", "X");
                         occupiedSeats++;
                     }
                 }
