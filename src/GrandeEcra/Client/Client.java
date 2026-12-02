@@ -1,5 +1,7 @@
 package GrandeEcra.Client;
 
+import GrandeEcra.Main;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -36,9 +38,17 @@ public class Client {
                     case 4:
                         View.viewRoomMap();
                         break;
+                    case 5:
+                        System.out.println("\nEm desenvolvimento...");
+                        break;
                     case 6:
                         Recommend.recommendFilm();
                         break;
+                    case 7:
+                        System.out.println("\nEm desenvolvimento...");
+                        break;
+                    case 0:
+                        Main.MainMenu();
                     default:
                         break;
                 }
